@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sealink — monitoraggio remoto della tua barca · open source</title>
+  <meta name="description" content="sealink: sistema open source di monitoraggio remoto per imbarcazioni. Nodi LoRa + gateway + dashboard web + allarmi. Hardware e software aperti, self-hostable. Kit già pronto o da montare.">
+  <meta name="theme-color" content="#0d1b2a">
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sealink.dev/">
+  <meta property="og:title" content="sealink — monitoraggio remoto della tua barca">
+  <meta property="og:description" content="Sistema open source per sorvegliare la barca da remoto: batterie, sentina, clima, posizione e allarmi in tempo reale. Hardware e software aperti.">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Favicon (boat) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">⛵ <strong>sealink</strong></a>
+      <nav class="nav-links">
+        <a href="#cose">Cos'è</a>
+        <a href="#funziona">Come funziona</a>
+        <a href="#opensource">Open source</a>
+        <a href="#kit" class="btn btn-small">📦 Il kit</a>
+        <a href="https://github.com/isaac1972/sealink" class="btn btn-small btn-ghost">⭐ GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <span id="top"></span>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Open source · self-hostable · fatto per chi naviga</p>
+        <h1>La tua barca,<br>monitorata <span class="accent">ovunque</span>.</h1>
+        <p class="lead">
+          <strong>sealink</strong> è un sistema modulare di monitoraggio remoto per imbarcazioni:
+          batterie, sentina, clima, posizione GPS e inclinazione, con allarmi in tempo reale
+          su Telegram ed email. Hardware e software <em>aperti</em> — costruirtelo da te
+          oppure ordinelo già pronto.
+        </p>
+        <div class="cta-row">
+          <a href="#kit" class="btn btn-primary">📦 Ordina il kit</a>
+          <a href="https://github.com/isaac1972/sealink" class="btn btn-ghost">⭐ Vedi su GitHub</a>
+          <a href="https://github.com/isaac1972/sealink/tree/main/docs" class="btn btn-ghost">📖 Documentazione</a>
+        </div>
+        <p class="hero-note">Licenze aperte: <strong>Apache-2.0</strong> (codice) · <strong>CERN-OHL-W-2.0</strong> (hardware) · <strong>CC-BY-4.0</strong> (docs)</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- simple boat + LoRa waves + cloud SVG -->
+        <svg viewBox="0 0 420 320" role="img" aria-label="Barca, onde, gateway e cloud">
+          <defs>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#48cae4"/><stop offset="1" stop-color="#0077b6"/>
+            </linearGradient>
+          </defs>
+          <!-- waves -->
+          <path d="M0 250 Q 60 235 120 250 T 240 250 T 360 250 T 480 250 V320 H0 Z" fill="url(#sea)" opacity="0.85"/>
+          <path d="M0 268 Q 60 255 120 268 T 240 268 T 360 268 T 480 268 V320 H0 Z" fill="#023e8a" opacity="0.7"/>
+          <!-- boat -->
+          <g transform="translate(150 150)">
+            <path d="M0 60 L120 60 L100 95 L20 95 Z" fill="#e63946"/>
+            <rect x="55" y="0" width="6" height="60" fill="#cbd5e1"/>
+            <path d="M61 4 L108 55 L61 55 Z" fill="#f1faee"/>
+            <path d="M55 8 L18 55 L55 55 Z" fill="#a8dadc"/>
+          </g>
+          <!-- signal waves from boat to cloud -->
+          <g stroke="#ffb703" stroke-width="3" fill="none" opacity="0.9">
+            <path d="M285 150 q 18 -18 36 0"/>
+            <path d="M285 150 q 26 -26 52 0"/>
+            <path d="M285 150 q 34 -34 68 0"/>
+          </g>
+          <!-- cloud / VPS -->
+          <g transform="translate(330 95)" fill="#f1faee">
+            <ellipse cx="30" cy="30" rx="30" ry="20"/>
+            <ellipse cx="55" cy="32" rx="22" ry="16"/>
+            <ellipse cx="12" cy="34" rx="18" ry="13"/>
+            <rect x="6" y="34" width="66" height="16" rx="8"/>
+          </g>
+          <text x="345" y="160" font-family="monospace" font-size="13" fill="#cbd5e1">VPS</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- COS'È -->
+  <section id="cose" class="section">
+    <div class="wrap">
+      <h2>Un solo sistema, tutta la barca sotto controllo</h2>
+      <p class="section-lead">
+        Tre nodi sensore a batteria parlano in <strong>LoRa 869 MHz</strong> con un gateway di bordo
+        (con GPS e coda offline); il gateway invia dati compatti a un piccolo server VPS che calcola
+        gli allarmi e mostra una <strong>dashboard web</strong> mobile-first. Funziona anche senza rete
+        per qualche ora: i dati attendono in coda e partono alla prima connessione.
+      </p>
+      <div class="grid features">
+        <div class="card"><div class="ico">🔋</div><h3>Batterie</h3><p>Doppia sonda INA219 su servizi e motore, in DC e in carica. Soglie e storico.</p></div>
+        <div class="card"><div class="ico">💧</div><h3>Sentina</h3><p>Galleggianti + sonda DS18B20: allarme immediato in caso di allagamento.</p></div>
+        <div class="card"><div class="ico">🌡️</div><h3>Clima &amp; gelo</h3><p>Temperature e umidità (SHT31), punto di rugiada, protezione dal gelo.</p></div>
+        <div class="card"><div class="ico">📍</div><h3>Posizione GPS</h3><p>Deriva dall'ancoraggio, raggio di sicurezza, mappa con ancora.</p></div>
+        <div class="card"><div class="ico">📐</div><h3>Inclinazione</h3><p>IMU LIS3DH con baseline e debounce: capovolgimenti e movimenti anomali.</p></div>
+        <div class="card"><div class="ico">🔔</div><h3>Allarmi smart</h3><p>16 regole, profili Porto / Navigazione / Rimessaggio, escalation e conferma via Telegram ed email.</p></div>
+        <div class="card"><div class="ico">🗺️</div><h3>Dashboard web</h3><p>Mappa, grafici 24h/7g/30g, registro eventi, multi-utente con ruoli. Mobile-first.</p></div>
+        <div class="card"><div class="ico">🔓</div><h3>Open &amp; self-hostable</h3><p>Codice, firmware e hardware aperti. I dati restano <em>tue</em>, sul tuo VPS.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNZIONA -->
+  <section id="funziona" class="section section-alt">
+    <div class="wrap">
+      <h2>Come funziona</h2>
+      <div class="arch">
+        <div class="arch-node"><span class="arch-ico">📡</span><strong>Nodi sensore</strong><small>Heltec CubeCell HTCC-AB01 · deep sleep · LoRa 869 MHz</small></div>
+        <div class="arch-arrow">── LoRa ──▶</div>
+        <div class="arch-node"><span class="arch-ico">🛰️</span><strong>Gateway di bordo</strong><small>LilyGO T-Beam · GPS · IMU · coda offline su flash</small></div>
+        <div class="arch-arrow">── HTTPS ──▶</div>
+        <div class="arch-node"><span class="arch-ico">☁️</span><strong>Server VPS</strong><small>Caddy + FastAPI + SQLite · allarmi + dashboard</small></div>
+      </div>
+      <p class="section-lead">
+        Protocollo binario <strong>TLV v1</strong> con CRC-8 (~100 byte a batch): efficiente sulla rete
+        LoRa e facile da ispezionare. Decoder di riferimento C++ e Python verificati incrociati:
+        nodo, gateway e server non possono divergere in silenzio.
+      </p>
+      <div class="cta-row">
+        <a href="https://github.com/isaac1972/sealink/blob/main/docs/PROTOCOLLO.md" class="btn btn-ghost">📄 Specs protocollo</a>
+        <a href="https://github.com/isaac1972/sealink/blob/main/docs/ASSEMBLAGGIO.md" class="btn btn-ghost">🔧 Guida assemblaggio</a>
+        <a href="https://github.com/isaac1972/sealink/blob/main/docs/LISTA_SPESA.md" class="btn btn-ghost">🛒 Lista componenti (BOM)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN SOURCE -->
+  <section id="opensource" class="section">
+    <div class="wrap">
+      <h2>Open source, davvero</h2>
+      <p class="section-lead">
+        Tutto il progetto è aperto e puoi usarlo, studiarlo, modificarlo e condividerlo:
+      </p>
+      <div class="grid three">
+        <div class="card lic"><h3>💻 Codice</h3><p>Server FastAPI, firmware nodo/gateway, tool, simulatore.</p><span class="spdx">Apache-2.0</span></div>
+        <div class="card lic"><h3>🖨️ Hardware</h3><p>11 scatole 3D stampabili in PETG, generatore parametrico, quote.</p><span class="spdx">CERN-OHL-W-2.0</span></div>
+        <div class="card lic"><h3>📚 Documentazione</h3><p>BOM, assemblaggio, cablaggio, protocollo, deploy.</p><span class="spdx">CC-BY-4.0</span></div>
+      </div>
+      <p class="section-lead">
+        Nessun lock-in, nessun abbonamento obbligatorio: installa il server sul <em>tuo</em> VPS
+        (un piccolo VPS basta) e i dati della tua barca restano a te.
+      </p>
+      <div class="cta-row">
+        <a href="https://github.com/isaac1972/sealink" class="btn btn-primary">⭐ Repo GitHub</a>
+        <a href="https://github.com/isaac1972/sealink/blob/main/LICENSES.md" class="btn btn-ghost">⚖️ Licenze</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIT (commercial) -->
+  <section id="kit" class="section section-kit">
+    <div class="wrap">
+      <h2>Preferisci non mountare nulla?</h2>
+      <p class="section-lead">
+        Ti proponiamo il kit <strong>sealink</strong> già pronto — oppure da montare, se vuoi
+        costruirtelo da té con hardware aperto e guida passo-passo. In entrambi i casi il
+        software è open source e lo installi <em>tuo</em>.
+      </p>
+      <div class="grid two kit-grid">
+        <div class="card kit-card featured">
+          <div class="badge">Consigliato</div>
+          <div class="ico">📦</div>
+          <h3>Kit già pronto</h3>
+          <p>Gateway + nodi sensoristici <strong>già assemblati e testati</strong>. Plug-and-play:
+             accendi, collegia al Wi-Fi di bordo e monitori. Guarnizioni e pressacavi già montati.</p>
+          <ul class="kit-list">
+            <li>✅ 1 gateway T-Beam + 3 nodi CubeCell assemblati</li>
+            <li>✅ Sensori collegati e firmware caricato</li>
+            <li>✅ Scatole PETG stampate, con guarnizioni</li>
+            <li>✅ Collaudo funzionante prima della spedizione</li>
+          </ul>
+          <a href="#contatti" class="btn btn-primary">Chiedi disponibilità</a>
+        </div>
+        <div class="card kit-card">
+          <div class="ico">🔧</div>
+          <h3>Kit da montare</h3>
+          <p>Tutti i componenti + scatole 3D da stampare + guida completa di assemblaggio e
+             cablaggio. Per chi vuole <strong>costruirselo da sé</strong> (economia sul prezzo,
+             soddisfazione del fai-da-te).</p>
+          <ul class="kit-list">
+            <li>✅ Tutti i componenti (BOM ~480 € il nucleo)</li>
+            <li>✅ File STL + generatore parametrico</li>
+            <li>✅ Guide: assemblaggio, cablaggio, deploy</li>
+            <li>✅ Firmware pronto + simulatore per testare</li>
+          </ul>
+          <a href="#contatti" class="btn btn-ghost">Vedi cosa include</a>
+        </div>
+      </div>
+      <p class="kit-note">
+        🚧 <strong>Listino prezzi e disponibilità in arrivo.</strong>
+        Sealink è un progetto in fase di lancio: vuoi essere avvisato quando i kit saranno ordinabili?
+      </p>
+      <div class="cta-row" id="contatti">
+        <a href="mailto:isaac@sealink.dev?subject=sealink%20kit%20-%20info%20disponibilit%C3%A0" class="btn btn-primary">✉️ Contattaci per il kit</a>
+        <a href="https://github.com/isaac1972/sealink/issues" class="btn btn-ghost">💬 Apri una issue / richiedi info</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="brand">⛵ <strong>sealink</strong></p>
+        <p class="muted">Monitoraggio remoto open source per la tua imbarcazione.</p>
+      </div>
+      <nav class="footer-links">
+        <a href="https://github.com/isaac1972/sealink">GitHub</a>
+        <a href="https://github.com/isaac1972/sealink/tree/main/docs">Documentazione</a>
+        <a href="https://github.com/isaac1972/sealink/blob/main/LICENSES.md">Licenze</a>
+        <a href="#kit">Il kit</a>
+      </nav>
+      <p class="muted small">
+        Apache-2.0 · CERN-OHL-W-2.0 · CC-BY-4.0 · <a href="https://sealink.dev">sealink.dev</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
