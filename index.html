@@ -115,6 +115,7 @@
         <div class="card"><div class="ico">🌦️</div><h3>Stazione barometrica</h3><p>Pressione, umidità e temperatura di cabina: situazione attuale → tendenza (sparkline + freccia), con allarme tempesta in anticipo.</p></div>
         <div class="card"><div class="ico">🗺️</div><h3>Dashboard web</h3><p>Due viste: <strong>barca dall'alto</strong> con pallini di stato per nodo (toccalo per i suoi dati) e <strong>vista dettagliata</strong> con mappa, grafici 24h/7g/30g e registro eventi. Multi-utente con ruoli, mobile-first.</p></div>
         <div class="card"><div class="ico">📦</div><h3>Aggiornamenti OTA</h3><p>Il gateway si aggiorna da solo via Wi-Fi: release verificate SHA-256 su due slot di firmware, niente laptop in barca.</p></div>
+        <div class="card"><div class="ico">📶</div><h3>Gateway autonomo</h3><p>Facoltativo: modem LTE con la SIM dentro il gateway (niente saponetta 4G) e Wi-Fi per la barca via SoftAP + NAT. Il vassoio stampato ha già striscia e passavolo SMA per il carrier.</p></div>
         <div class="card"><div class="ico">🔓</div><h3>Open &amp; self-hostable</h3><p>Codice, firmware e hardware aperti. I dati restano <em>tue</em>, sul tuo VPS.</p></div>
       </div>
     </div>
@@ -127,7 +128,7 @@
       <div class="arch">
         <div class="arch-node"><span class="arch-ico">📡</span><strong>Nodi sensore</strong><small>RAK WisBlock RAK4630 · deep sleep · LoRa 868 MHz</small></div>
         <div class="arch-arrow">── LoRa ──▶</div>
-        <div class="arch-node"><span class="arch-ico">🛰️</span><strong>Gateway di bordo</strong><small>LilyGO T-Beam · GPS · IMU · coda offline su flash</small></div>
+        <div class="arch-node"><span class="arch-ico">🛰️</span><strong>Gateway di bordo</strong><small>LilyGO T-Beam · GPS · IMU · barometro · coda offline su flash · LTE facoltativo + Wi-Fi barca</small></div>
         <div class="arch-arrow">── HTTPS ──▶</div>
         <div class="arch-node"><span class="arch-ico">☁️</span><strong>Server VPS</strong><small>Caddy + FastAPI + SQLite · allarmi + dashboard</small></div>
       </div>
@@ -221,7 +222,7 @@
             <span><i class="dot opt"></i> facoltativo</span>
           </div>
           <ul class="schema-list">
-            <li><strong>Gateway</strong> — stazione barometrica: BME280 (T/RH/pressione), OLED, IMU, GPS. Allarmi tempesta e offline.</li>
+            <li><strong>Gateway</strong> — stazione barometrica: BME280 (T/RH/pressione), OLED, IMU, GPS. Allarmi tempesta e offline. Facoltativo: modem LTE nel gateway (SIM dentro, niente saponetta) + Wi-Fi per la barca.</li>
             <li><strong>Sentina 1 / Sentina 2</strong> — due galleggianti per zona (preallarme + allarme). Allarmi bilge low/high. Facoltativo: pin di sensaggio pompe (PC817 sulla linea 12 V) per contare gli avvi pompa davvero.</li>
             <li><strong>Batteria servizi / Batteria motore</strong> — INA226 ai poli + <strong>sonda DS18B20 sulla batteria</strong>: allarme <code>battery_temp</code> warning ≥ 45 °C, critical ≥ 60 °C (sicurezza incendio).</li>
             <li><strong>Serbatoio acqua</strong> — sonda DS18B20 stagna sul serbatoio: allarme gelo.</li>
