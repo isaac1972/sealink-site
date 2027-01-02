@@ -29,6 +29,7 @@ p{margin:0 0 1em}
 .nav{position:sticky; top:0; z-index:50; background:rgba(13,27,42,.85); backdrop-filter:saturate(160%) blur(12px); border-bottom:1px solid rgba(255,255,255,.08)}
 .nav-inner{display:flex; align-items:center; justify-content:space-between; height:64px}
 .brand{color:#fff; font-size:1.25rem; text-decoration:none}
+.brand-logo{height:1.3em; width:auto; vertical-align:-0.38em; margin-right:.3em}
 .brand:hover{text-decoration:none}
 .nav-links{display:flex; align-items:center; gap:22px}
 .nav-links a{color:#cdd9e5; font-weight:600; font-size:.95rem}
