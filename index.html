@@ -107,7 +107,7 @@
       </p>
       <div class="grid features">
         <div class="card"><div class="ico">🔋</div><h3>Batterie</h3><p>Doppia sonda INA219 su servizi e motore, in DC e in carica. Soglie e storico.</p></div>
-        <div class="card"><div class="ico">💧</div><h3>Sentina</h3><p>Galleggianti + sonda DS18B20: allarme immediato in caso di allagamento.</p></div>
+        <div class="card"><div class="ico">💧</div><h3>Sentina</h3><p>Galleggianti a due livelli per zona + facoltativo sensaggio avvi pompa col pin (PC817): allarme immediato in caso di allagamento.</p></div>
         <div class="card"><div class="ico">🌡️</div><h3>Clima &amp; gelo</h3><p>Temperature e umidità (SHT31), punto di rugiada, protezione dal gelo.</p></div>
         <div class="card"><div class="ico">📍</div><h3>Posizione GPS</h3><p>Deriva dall'ancoraggio, raggio di sicurezza, mappa con ancora.</p></div>
         <div class="card"><div class="ico">📐</div><h3>Inclinazione</h3><p>IMU di bordo con baseline e debounce: capovolgimenti e movimenti anomali.</p></div>
@@ -222,7 +222,7 @@
           </div>
           <ul class="schema-list">
             <li><strong>Gateway</strong> — stazione barometrica: BME280 (T/RH/pressione), OLED, IMU, GPS. Allarmi tempesta e offline.</li>
-            <li><strong>Sentina 1 / Sentina 2</strong> — due galleggianti per zona (preallarme + allarme). Allarmi bilge low/high.</li>
+            <li><strong>Sentina 1 / Sentina 2</strong> — due galleggianti per zona (preallarme + allarme). Allarmi bilge low/high. Facoltativo: pin di sensaggio pompe (PC817 sulla linea 12 V) per contare gli avvi pompa davvero.</li>
             <li><strong>Batteria servizi / Batteria motore</strong> — INA226 ai poli + <strong>sonda DS18B20 sulla batteria</strong>: allarme <code>battery_temp</code> warning ≥ 45 °C, critical ≥ 60 °C (sicurezza incendio).</li>
             <li><strong>Serbatoio acqua</strong> — sonda DS18B20 stagna sul serbatoio: allarme gelo.</li>
             <li><strong>Cabina (facoltativo)</strong> — SHT4x per clima indipendente; il gateway con BME280 già copre clima e barometro.</li>
