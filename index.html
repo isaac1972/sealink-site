@@ -27,6 +27,7 @@
       <nav class="nav-links">
         <a href="#cose">Cos'è</a>
         <a href="#funziona">Come funziona</a>
+        <a href="#nodi">Nodi</a>
         <a href="#dashboard">Dashboard</a>
         <a href="#opensource">Open source</a>
         <a href="lista-spesa/" class="btn btn-small btn-ghost">🛒 Lista spesa</a>
@@ -143,6 +144,93 @@
   </section>
 
   <!-- DASHBOARD -->
+  <section id="nodi" class="section">
+    <div class="wrap">
+      <h2>🚤 Schema dei nodi sulla barca</h2>
+      <p class="section-lead">
+        Ogni nodo è un pallino sullo scafo visto dall'alto — lo stesso schema che vedi nella dashboard,
+        con il colore che segue gli allarmi. <strong>Batteria servizi e batteria motore</strong> misurano
+        tensione <em>e temperatura</em> della batteria (sonda DS18B20 sulla cassa): un allarme dedicato avvisa
+        prima che una batteria rovinate possa prendere fuoco.
+      </p>
+      <div class="schema-grid">
+        <svg viewBox="0 0 260 520" class="deck-svg" role="img" aria-label="Schema della barca vista dall'alto con i nodi sealink">
+          <defs>
+            <linearGradient id="deckwater" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a8d8ec"/><stop offset="1" stop-color="#7cc0dc"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="260" height="520" rx="14" fill="url(#deckwater)"/>
+          <path class="hull" d="M130,10 C180,60 200,150 200,260 C200,380 180,470 130,510 C80,470 60,380 60,260 C60,150 80,60 130,10 Z"/>
+          <path class="deck-fore" d="M130,34 C162,66 172,108 172,148 L88,148 C88,108 98,66 130,34 Z"/>
+          <rect class="deck-cabin" x="85" y="158" width="90" height="112" rx="8"/>
+          <rect class="deck-cockpit" x="85" y="282" width="90" height="62" rx="8"/>
+          <rect class="deck-engine" x="140" y="358" width="42" height="52" rx="4"/>
+          <rect class="deck-tank" x="104" y="440" width="52" height="36" rx="6"/>
+          <text x="130" y="76" class="zone">prua</text>
+          <text x="130" y="152" class="zone">cabina</text>
+          <text x="130" y="372" class="zone">vano motore</text>
+          <g class="deck-node st-ok" transform="translate(150,195)">
+            <circle class="ring" r="19"/><circle class="badge" r="16"/>
+            <circle cx="0" cy="-1" r="1.8" fill="#fff"/><path d="M0,-1 v6" stroke="#fff" stroke-width="1.6"/>
+            <path d="M-4.5,-5.5 a6.5,6.5 0 0 1 9,0 M-7.5,-8.5 a10.5,10.5 0 0 1 15,0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <text class="bval" y="11">1015</text><text class="nlabel" y="31">Gateway</text>
+          </g>
+          <g class="deck-node st-never opt" transform="translate(102,195)">
+            <circle class="ring" r="19"/><circle class="badge" r="16"/>
+            <path d="M0,-10 v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="1.5" r="3.6" fill="#fff"/>
+            <text class="bval" y="11">opt</text><text class="nlabel" y="31">Cabina</text>
+          </g>
+          <g class="deck-node st-ok" transform="translate(95,322)">
+            <circle class="ring" r="19"/><circle class="badge" r="16"/>
+            <path d="M0,-10 C3.5,-5 5.5,-2 5.5,1 A5.5,5.5 0 1 1 -5.5,1 C-5.5,-2 -3.5,-5 0,-10 Z" fill="#fff"/>
+            <text class="bval" y="11">OK</text><text class="nlabel" y="31">Sentina 1</text>
+          </g>
+          <g class="deck-node st-crit" transform="translate(165,322)">
+            <circle class="pulse" r="21"/>
+            <circle class="ring" r="19"/><circle class="badge" r="16"/>
+            <path d="M0,-10 C3.5,-5 5.5,-2 5.5,1 A5.5,5.5 0 1 1 -5.5,1 C-5.5,-2 -3.5,-5 0,-10 Z" fill="#fff"/>
+            <text class="bval" y="11">WET</text><text class="nlabel" y="31">Sentina 2</text>
+          </g>
+          <g class="deck-node st-ok" transform="translate(95,402)">
+            <circle class="ring" r="19"/><circle class="badge" r="16"/>
+            <rect x="-6.5" y="-8" width="13" height="11" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/>
+            <rect x="-2.5" y="-10.5" width="5" height="2.5" rx="0.8" fill="#fff"/>
+            <circle cx="-3" cy="-2.5" r="1.6" fill="#fff"/><circle cx="3" cy="-2.5" r="1.6" fill="#fff"/>
+            <text class="bval" y="11">12.6 V</text><text class="nlabel" y="31">Servizi</text>
+          </g>
+          <g class="deck-node st-ok" transform="translate(165,402)">
+            <circle class="ring" r="19"/><circle class="badge" r="16"/>
+            <rect x="-6.5" y="-8" width="13" height="11" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/>
+            <rect x="-2.5" y="-10.5" width="5" height="2.5" rx="0.8" fill="#fff"/>
+            <circle cx="-3" cy="-2.5" r="1.6" fill="#fff"/><circle cx="3" cy="-2.5" r="1.6" fill="#fff"/>
+            <text class="bval" y="11">12.7 V</text><text class="nlabel" y="31">Motore</text>
+          </g>
+          <g class="deck-node st-ok" transform="translate(130,468)">
+            <circle class="ring" r="19"/><circle class="badge" r="16"/>
+            <rect x="-6" y="-8" width="12" height="12" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/>
+            <path d="M-4,-2 q2,-2 4,0 t4,0" stroke="#fff" stroke-width="1.4" fill="none"/>
+            <text class="bval" y="11">11°</text><text class="nlabel" y="31">Serbatoio</text>
+          </g>
+        </svg>
+        <div class="schema-side">
+          <div class="schema-legend">
+            <span><i class="dot ok"></i> ok</span><span><i class="dot warn"></i> avviso</span>
+            <span><i class="dot crit"></i> critico / offline</span><span><i class="dot gray"></i> mai visto</span>
+            <span><i class="dot opt"></i> facoltativo</span>
+          </div>
+          <ul class="schema-list">
+            <li><strong>Gateway</strong> — stazione barometrica: BME280 (T/RH/pressione), OLED, IMU, GPS. Allarmi tempesta e offline.</li>
+            <li><strong>Sentina 1 / Sentina 2</strong> — due galleggianti per zona (preallarme + allarme). Allarmi bilge low/high.</li>
+            <li><strong>Batteria servizi / Batteria motore</strong> — INA226 ai poli + <strong>sonda DS18B20 sulla batteria</strong>: allarme <code>battery_temp</code> warning ≥ 45 °C, critical ≥ 60 °C (sicurezza incendio).</li>
+            <li><strong>Serbatoio acqua</strong> — sonda DS18B20 stagna sul serbatoio: allarme gelo.</li>
+            <li><strong>Cabina (facoltativo)</strong> — SHT4x per clima indipendente; il gateway con BME280 già copre clima e barometro.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="dashboard" class="section">
     <div class="wrap">
       <h2>Due viste: la barca, e poi i dati</h2>
@@ -157,11 +245,11 @@
       <h3>🚤 Vista barca — semplificata</h3>
       <div class="shots">
         <figure class="shot shot-desktop">
-          <img src="img/dashboard-deck-desktop.png" alt="Vista barca sealink su desktop: scafo visto dall'alto con pallini di stato per cabin, sentina, batterie e gateway; nodo selezionato mostra tensione e temperatura batteria" width="1425" height="910" loading="lazy">
+          <img src="img/dashboard-deck-desktop.png" alt="Vista barca sealink su desktop: scafo visto dall'alto con badge di stato per gateway, sentine, batterie e serbatoio; nodo selezionato mostra tensione e temperatura batteria" width="1425" height="950" loading="lazy">
           <figcaption>Desktop — scafo dall'alto: pallino rosso = sentina in allarme; toccando un nodo escono i suoi dati</figcaption>
         </figure>
         <figure class="shot shot-mobile">
-          <img src="img/dashboard-deck-mobile.png" alt="Vista barca sealink su smartphone: scafo dall'alto con pallini di stato e dati del nodo toccato" width="375" height="1246" loading="lazy">
+          <img src="img/dashboard-deck-mobile.png" alt="Vista barca sealink su smartphone: scafo dall'alto con badge di stato e dati del nodo toccato" width="375" height="1265" loading="lazy">
           <figcaption>Smartphone — la stessa vista in una mano</figcaption>
         </figure>
       </div>
