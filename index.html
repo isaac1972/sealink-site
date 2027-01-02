@@ -111,7 +111,7 @@
         <div class="card"><div class="ico">📍</div><h3>Posizione GPS</h3><p>Deriva dall'ancoraggio, raggio di sicurezza, mappa con ancora.</p></div>
         <div class="card"><div class="ico">📐</div><h3>Inclinazione</h3><p>IMU di bordo con baseline e debounce: capovolgimenti e movimenti anomali.</p></div>
         <div class="card"><div class="ico">🔔</div><h3>Allarmi smart</h3><p>16 regole, profili Porto / Navigazione / Rimessaggio, escalation e conferma via Telegram ed email.</p></div>
-        <div class="card"><div class="ico">🗺️</div><h3>Dashboard web</h3><p>Mappa, grafici 24h/7g/30g, registro eventi, multi-utente con ruoli. Mobile-first.</p></div>
+        <div class="card"><div class="ico">🗺️</div><h3>Dashboard web</h3><p>Due viste: <strong>barca dall'alto</strong> con pallini di stato per nodo (toccalo per i suoi dati) e <strong>vista dettagliata</strong> con mappa, grafici 24h/7g/30g e registro eventi. Multi-utente con ruoli, mobile-first.</p></div>
         <div class="card"><div class="ico">📦</div><h3>Aggiornamenti OTA</h3><p>Il gateway si aggiorna da solo via Wi-Fi: release verificate SHA-256 su due slot di firmware, niente laptop in barca.</p></div>
         <div class="card"><div class="ico">🔓</div><h3>Open &amp; self-hostable</h3><p>Codice, firmware e hardware aperti. I dati restano <em>tue</em>, sul tuo VPS.</p></div>
       </div>
@@ -145,19 +145,34 @@
   <!-- DASHBOARD -->
   <section id="dashboard" class="section">
     <div class="wrap">
-      <h2>La dashboard, dal computer e dal telefono</h2>
+      <h2>Due viste: la barca, e poi i dati</h2>
       <p class="section-lead">
-        Stato di batterie, sentina, clima, posizione e inclinazione, IP cam di bordo con snapshot
-        periodici, allarmi da confermare e storico. Interfaccia <strong>mobile-first</strong>: la stessa esperienza su desktop e smartphone.
+        <strong>Vista barca</strong> (semplificata, pagina iniziale): lo scafo visto dall'alto con un pallino per
+        ogni nodo e per il gateway — verde ok, giallo avviso, rosso critico/offline, grigio mai visto — e toccando un
+        pallino i dati che contano per quello: batteria = tensione + temperatura sonda, sentina = galleggianti,
+        gateway = link, barometro, inclinazione e posizione. <strong>Vista dettagliata</strong>: tutte le schede,
+        storico e grafici, a un pulsante di distanza. Interfaccia <strong>mobile-first</strong>.
         <span class="muted small">(screenshot dalla demo, con dati simulati)</span>
       </p>
+      <h3>🚤 Vista barca — semplificata</h3>
       <div class="shots">
         <figure class="shot shot-desktop">
-          <img src="img/dashboard-desktop.png" alt="Dashboard sealink su desktop: allarmi sentina e gateway offline, tensioni batterie, clima, nodi, IP cam a segnaposto e firmware OTA" width="1440" height="2385" loading="lazy">
-          <figcaption>Desktop — allarmi, stato e IP cam in una pagina</figcaption>
+          <img src="img/dashboard-deck-desktop.png" alt="Vista barca sealink su desktop: scafo visto dall'alto con pallini di stato per cabin, sentina, batterie e gateway; nodo selezionato mostra tensione e temperatura batteria" width="1425" height="910" loading="lazy">
+          <figcaption>Desktop — scafo dall'alto: pallino rosso = sentina in allarme; toccando un nodo escono i suoi dati</figcaption>
         </figure>
         <figure class="shot shot-mobile">
-          <img src="img/dashboard-mobile.png" alt="Dashboard sealink su smartphone: allarmi, stato, IP cam a segnaposto e firmware OTA" width="390" height="4815" loading="lazy">
+          <img src="img/dashboard-deck-mobile.png" alt="Vista barca sealink su smartphone: scafo dall'alto con pallini di stato e dati del nodo toccato" width="375" height="1246" loading="lazy">
+          <figcaption>Smartphone — la stessa vista in una mano</figcaption>
+        </figure>
+      </div>
+      <h3>📊 Vista dettagliata — tutti i dati</h3>
+      <div class="shots">
+        <figure class="shot shot-desktop">
+          <img src="img/dashboard-desktop.png" alt="Dashboard sealink su desktop: allarmi sentina e gateway offline, tensioni batterie, clima, barometro, nodi, IP cam a segnaposto e firmware OTA" width="1425" height="2614" loading="lazy">
+          <figcaption>Desktop — allarmi, stato, barometro e IP cam in una pagina</figcaption>
+        </figure>
+        <figure class="shot shot-mobile">
+          <img src="img/dashboard-mobile.png" alt="Dashboard sealink su smartphone: allarmi, stato, barometro, IP cam a segnaposto e firmware OTA" width="375" height="5344" loading="lazy">
           <figcaption>Smartphone — mobile-first</figcaption>
         </figure>
       </div>
