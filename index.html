@@ -112,6 +112,7 @@
         <div class="card"><div class="ico">📍</div><h3>Posizione GPS</h3><p>Deriva dall'ancoraggio, raggio di sicurezza, mappa con ancora.</p></div>
         <div class="card"><div class="ico">📐</div><h3>Inclinazione</h3><p>IMU di bordo con baseline e debounce: capovolgimenti e movimenti anomali.</p></div>
         <div class="card"><div class="ico">🔔</div><h3>Allarmi smart</h3><p>16 regole, profili Porto / Navigazione / Rimessaggio, escalation e conferma via Telegram ed email.</p></div>
+        <div class="card"><div class="ico">🌦️</div><h3>Stazione barometrica</h3><p>Pressione, umidità e temperatura di cabina: situazione attuale → tendenza (sparkline + freccia), con allarme tempesta in anticipo.</p></div>
         <div class="card"><div class="ico">🗺️</div><h3>Dashboard web</h3><p>Due viste: <strong>barca dall'alto</strong> con pallini di stato per nodo (toccalo per i suoi dati) e <strong>vista dettagliata</strong> con mappa, grafici 24h/7g/30g e registro eventi. Multi-utente con ruoli, mobile-first.</p></div>
         <div class="card"><div class="ico">📦</div><h3>Aggiornamenti OTA</h3><p>Il gateway si aggiorna da solo via Wi-Fi: release verificate SHA-256 su due slot di firmware, niente laptop in barca.</p></div>
         <div class="card"><div class="ico">🔓</div><h3>Open &amp; self-hostable</h3><p>Codice, firmware e hardware aperti. I dati restano <em>tue</em>, sul tuo VPS.</p></div>
@@ -166,9 +167,9 @@
           <rect class="deck-cabin" x="85" y="158" width="90" height="112" rx="8"/>
           <rect class="deck-cockpit" x="85" y="282" width="90" height="62" rx="8"/>
           <rect class="deck-engine" x="140" y="358" width="42" height="52" rx="4"/>
-          <rect class="deck-tank" x="104" y="440" width="52" height="36" rx="6"/>
-          <text x="130" y="76" class="zone">prua</text>
-          <text x="130" y="152" class="zone">cabina</text>
+          <rect class="deck-tank" x="108" y="52" width="44" height="34" rx="6"/>
+          <text x="130" y="44" class="zone">prua</text>
+          <text x="130" y="172" class="zone">cabina</text>
           <text x="130" y="372" class="zone">vano motore</text>
           <g class="deck-node st-ok" transform="translate(150,195)">
             <circle class="ring" r="19"/><circle class="badge" r="16"/>
@@ -206,7 +207,7 @@
             <circle cx="-3" cy="-2.5" r="1.6" fill="#fff"/><circle cx="3" cy="-2.5" r="1.6" fill="#fff"/>
             <text class="bval" y="11">12.7 V</text><text class="nlabel" y="31">Motore</text>
           </g>
-          <g class="deck-node st-ok" transform="translate(130,468)">
+          <g class="deck-node st-ok" transform="translate(130,112)">
             <circle class="ring" r="19"/><circle class="badge" r="16"/>
             <rect x="-6" y="-8" width="12" height="12" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/>
             <path d="M-4,-2 q2,-2 4,0 t4,0" stroke="#fff" stroke-width="1.4" fill="none"/>
